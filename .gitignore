@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Python virtual environments
+.venv/
+
+# Editor settings
+.vscode/
+
+# Local runtime and server bundles
+apache-tomcat-11.0.18 2/
+tmp-mysql-hash/
+tmp-mysql-keys/
+
+# Java build outputs
+*.class
+*.war
+*.ear
+out/
+build/
+target/
+
+# Logs
+*.log
+logs/
