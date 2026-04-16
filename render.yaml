@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: smartparkingsystem
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    healthCheckPath: /login.jsp
+    envVars:
+      - key: SP_DB_URL
+        value: jdbc:h2:file:/tmp/parking_db;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE
+      - key: SP_DB_USER
+        value: sa
+      - key: SP_DB_PASSWORD
+        value: ""

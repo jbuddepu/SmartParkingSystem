@@ -1,0 +1,7 @@
+.git/
+.venv/
+.vscode/
+.DS_Store
+apache-tomcat-11.0.18 2/
+tmp-mysql-hash/
+tmp-mysql-keys/
