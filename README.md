@@ -1,3 +1,4 @@
+
 # 🅿️ Smart Parking Slot Booking System
 
 A full-stack parking slot booking web application with role-based access control, deployed with Docker on Render.
