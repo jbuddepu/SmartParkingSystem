@@ -1,3 +1,4 @@
+
 package com.parking;
 
 import java.io.IOException;
@@ -28,11 +29,9 @@ public class BookingServlet extends HttpServlet {
         String location = request.getParameter("location");
         LocalDate selectedDate = LocalDate.now().plusDays(1);
 
-        int maxBookings = 0;
-        if (role.equals("Teacher")) {
-            maxBookings = 5;
-        } else {
-            maxBookings = 20;
+        if (!BookingRules.isEligibleLocationForRole(role, location)) {
+            response.sendRedirect("dashboard.jsp?error=Invalid location for role " + role);
+            return;
         }
 
         try {
@@ -44,7 +43,7 @@ public class BookingServlet extends HttpServlet {
             ResultSet userRs = userCountStmt.executeQuery();
             userRs.next();
             int userCount = userRs.getInt(1);
-            if (userCount >= 1) {
+            if (!BookingRules.canUserBook(userCount)) {
                 con.close();
                 response.sendRedirect("dashboard.jsp?error=You already booked a slot");
                 return;
@@ -58,7 +57,7 @@ public class BookingServlet extends HttpServlet {
             rs.next();
             int currentCount = rs.getInt(1);
 
-            if (currentCount >= maxBookings) {
+            if (!BookingRules.canBookSlot(role, currentCount)) {
                 con.close();
                 response.sendRedirect("dashboard.jsp?error=No slots available for this location");
                 return;
