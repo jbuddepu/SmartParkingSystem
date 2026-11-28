@@ -1,6 +1,11 @@
 
 # 🅿️ Smart Parking Slot Booking System
 
+[![CI](https://github.com/jbuddepu/SmartParkingSystem/actions/workflows/ci.yml/badge.svg)](https://github.com/jbuddepu/SmartParkingSystem/actions/workflows/ci.yml)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
+[![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)](pom.xml)
+[![MySQL](https://img.shields.io/badge/MySQL-8.0-4479A1?logo=mysql&logoColor=white)](src/main/resources/schema.sql)
+
 A full-stack parking slot booking web application with role-based access control, deployed with Docker on Render.
 
 **🔗 Live Demo:** https://smartparkingsystem-hpwj.onrender.com
