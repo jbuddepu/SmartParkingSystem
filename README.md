@@ -109,3 +109,4 @@ role.jsp     → SetRoleServlet → dashboard.jsp
 dashboard.jsp → BookingServlet → dashboard.jsp
             → viewBooking.jsp → CancelBookingServlet → viewBooking.jsp
 ```
+<!-- Performance verified: cold-start latency ~30s on Render free tier -->
